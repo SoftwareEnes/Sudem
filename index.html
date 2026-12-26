@@ -210,14 +210,18 @@
         setTimeout(() => h.remove(), 6100);
       }, 1000);
     }
-  </script>
-
     // Açılış butonuna dokununca müzik başlar, giriş ekranı yumuşakça kapanır.
     document.getElementById('startSong').addEventListener('click', async () => {
       const song = document.getElementById('ourSong');
-      try { await song.play(); } catch (e) { document.getElementById('musicHint').textContent = 'Müzik başlatılamadı; tekrar dokun 🤍'; return; }
-      document.getElementById('musicIntro').classList.add('hide');
+      const hint = document.getElementById('musicHint');
+      try {
+        await song.play();
+        document.getElementById('musicIntro').classList.add('hide');
+      } catch (e) {
+        hint.textContent = 'Şarkı açılamadı. MP3 dosyasının index.html ile aynı klasörde olduğundan emin ol 🤍';
+      }
     });
+  </script>
 
 </body>
 </html>
