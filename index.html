@@ -33,9 +33,16 @@
     .section-title { text-align:center; font-size:clamp(2rem,5vw,3.2rem); color:#9f2d5d; margin:0 0 14px; }
     .sub { text-align:center; font:14px Arial,sans-serif; color:#9b6a7e; margin-bottom:35px; }
     .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
-    .gallery figure { margin:0; overflow:hidden; border-radius:20px; background:white; box-shadow:0 12px 30px #77284718; }
+    .gallery figure { margin:0; overflow:hidden; border-radius:20px; background:white; box-shadow:0 12px 30px #77284718; position:relative; }
     .gallery img { display:block; width:100%; height:360px; object-fit:cover; transition:transform .35s; cursor:pointer; }
     .gallery figure:hover img { transform:scale(1.04); }
+    .gallery figure::after {
+      content:"İyi ki hayatımdasın, yavrum 🤍";
+      position:absolute; left:0; right:0; bottom:0; padding:35px 16px 20px;
+      color:#fff; text-align:center; font-size:clamp(1.05rem,3vw,1.35rem);
+      text-shadow:0 2px 8px #401126; pointer-events:none;
+      background:linear-gradient(transparent,rgba(45,8,27,.78));
+    }
     .note {
       max-width:760px; margin:20px auto 0; padding:35px 28px; border-radius:25px;
       background:#fff; box-shadow:0 12px 35px #77284712; text-align:center;
@@ -68,7 +75,7 @@
     <div class="sub">Her fotoğrafın içinde ayrı bir mutluluk, her anının içinde sen varsın.</div>
     <div class="gallery">
       <figure><img src="foto1.jpg" alt="Birlikte güzel bir anımız"></figure>
-      <figure><img src="foto2.jpg" alt="Sen'in tatlı bir fotoğrafın"></figure>
+      <figure><img src="foto2.jpg" alt="Sen'in tatlı bir fotoğrafı"></figure>
       <figure><img src="foto3.jpg" alt="Birlikte çekildiğimiz fotoğraf"></figure>
       <figure><img src="foto4.jpg" alt="Güzel bir günümüzden"></figure>
       <figure><img src="foto5.jpg" alt="Birlikte sarıldığımız an"></figure>
@@ -81,7 +88,7 @@
       Yavrum, bazen sana olan sevgimi anlatmaya kelimeler yetmiyor. Sen benim sadece sevgilim değil, günümün en güzel yanı, içimi huzurla dolduran insan, yüzümdeki gülümsemenin sebebisin. Seninle geçen her anın kıymetini biliyorum. Bazen hiçbir şey yapmadan sadece yanında olmak, gözlerine bakmak, sana sarılıp bütün dünyanın sesini susturmak istiyorum. İyi ki hayatıma girmişsin, iyi ki kalbim seni bulmuş. ❤️
       <br><br>
       Benim için en güzel şeyler bunlar. <strong>İyi ki varsın, iyi ki hayatımdasın.</strong>
-      Umarım birlikte daha nice güzel anı biriktiririz. Çok seviyorum seni🤍
+      Umarım birlikte daha nice güzel anı biriktiririz. Seni çok seviyorum 🤍
     </div>
   </section>
 
@@ -91,6 +98,7 @@
     <p>Bu sayfa da, kalbim de sana ait 🤍</p>
   </div>
   <footer>Senin için, sevgiyle hazırlanmış küçük bir sayfa.</footer>
+  <footer>Modder - Hasan Enes İrhan</footer>
 
   <div class="lightbox" id="lightbox"><span id="close">×</span><img id="large" src="" alt="Fotoğraf"></div>
   <script>
