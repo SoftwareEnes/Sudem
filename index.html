@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudemmm 🤍 | İyi ki hayatımdasın</title>
+  <style>
+    :root { --pink:#ff719d; --deep:#a52e60; --cream:#fff7fa; --ink:#4b2034; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0; color:var(--ink); font-family:Georgia,"Times New Roman",serif;
+      background:radial-gradient(circle at top,#ffe1ec 0,#fff7fa 42%,#fff 100%);
+      overflow-x:hidden;
+    }
+    .hero {
+      min-height:92vh; display:flex; flex-direction:column; justify-content:center;
+      align-items:center; text-align:center; padding:50px 22px; position:relative;
+      background:linear-gradient(135deg,rgba(255,221,235,.88),rgba(255,247,250,.75));
+    }
+    .eyebrow { letter-spacing:4px; text-transform:uppercase; font:12px Arial,sans-serif; color:#a94b70; }
+    h1 { font-size:clamp(2.8rem,9vw,6.2rem); margin:18px 0 10px; line-height:1.05; color:#9f2d5d; }
+    .hero p { font-size:clamp(1.1rem,3vw,1.5rem); max-width:650px; line-height:1.7; }
+    .heart { font-size:52px; color:var(--pink); animation:beat 1.5s infinite; margin:20px; }
+    @keyframes beat { 0%,100%{transform:scale(1)} 50%{transform:scale(1.18)} }
+    .btn {
+      display:inline-block; margin-top:20px; padding:14px 25px; border-radius:999px;
+      background:var(--deep); color:white; text-decoration:none; font: bold 14px Arial,sans-serif;
+      box-shadow:0 8px 22px #a52e6030; transition:.2s;
+    }
+    .btn:hover { transform:translateY(-3px); }
+    section { padding:75px 20px; max-width:1100px; margin:auto; }
+    .section-title { text-align:center; font-size:clamp(2rem,5vw,3.2rem); color:#9f2d5d; margin:0 0 14px; }
+    .sub { text-align:center; font:14px Arial,sans-serif; color:#9b6a7e; margin-bottom:35px; }
+    .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
+    .gallery figure { margin:0; overflow:hidden; border-radius:20px; background:white; box-shadow:0 12px 30px #77284718; }
+    .gallery img { display:block; width:100%; height:360px; object-fit:cover; transition:transform .35s; cursor:pointer; }
+    .gallery figure:hover img { transform:scale(1.04); }
+    .note {
+      max-width:760px; margin:20px auto 0; padding:35px 28px; border-radius:25px;
+      background:#fff; box-shadow:0 12px 35px #77284712; text-align:center;
+      font-size:clamp(1.15rem,3vw,1.45rem); line-height:1.9;
+    }
+    .note strong { color:#b23c6d; }
+    .end { text-align:center; padding:60px 20px 80px; background:#ffe5ef; }
+    .end h2 { font-size:clamp(2rem,6vw,3.8rem); color:#9f2d5d; margin:0 0 12px; }
+    .end p { font-size:1.15rem; }
+    footer { text-align:center; padding:18px; font:12px Arial,sans-serif; color:#9b6a7e; }
+    .float-heart { position:fixed; bottom:-30px; z-index:10; pointer-events:none; animation:rise 5s linear forwards; color:#ff719d; }
+    @keyframes rise { to { transform:translateY(-110vh) rotate(25deg); opacity:0; } }
+    .lightbox { display:none; position:fixed; inset:0; z-index:20; background:#190711e8; align-items:center; justify-content:center; padding:20px; }
+    .lightbox img { max-width:95vw; max-height:90vh; border-radius:15px; }
+    .lightbox.show { display:flex; }
+    .lightbox span { position:absolute; top:18px; right:25px; color:white; font:32px Arial; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="eyebrow">Sana, kalbimin en güzel yerine 🤍</div>
+    <div class="heart">♥</div>
+    <h1>Sudemmm</h1>
+    <p>İyi ki hayatımdasın yavrum.<br>Seninle geçen her an, benim için ayrı güzel.</p>
+    <a class="btn" href="#biz">Bizim güzel anılarımız ↓</a>
+  </header>
+
+  <section id="biz">
+    <h2 class="section-title">Birlikte güzeliz 🤍</h2>
+    <div class="sub">Her fotoğrafın içinde ayrı bir mutluluk, her anının içinde sen varsın.</div>
+    <div class="gallery">
+      <figure><img src="foto1.jpg" alt="Birlikte güzel bir anımız"></figure>
+      <figure><img src="foto2.jpg" alt="Sen'in tatlı bir fotoğrafın"></figure>
+      <figure><img src="foto3.jpg" alt="Birlikte çekildiğimiz fotoğraf"></figure>
+      <figure><img src="foto4.jpg" alt="Güzel bir günümüzden"></figure>
+      <figure><img src="foto5.jpg" alt="Birlikte sarıldığımız an"></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Sana küçük bir not…</h2>
+    <div class="note">
+      Yavrum, bazen sana olan sevgimi anlatmaya kelimeler yetmiyor. Sen benim sadece sevgilim değil, günümün en güzel yanı, içimi huzurla dolduran insan, yüzümdeki gülümsemenin sebebisin. Seninle geçen her anın kıymetini biliyorum. Bazen hiçbir şey yapmadan sadece yanında olmak, gözlerine bakmak, sana sarılıp bütün dünyanın sesini susturmak istiyorum. İyi ki hayatıma girmişsin, iyi ki kalbim seni bulmuş. ❤️
+      <br><br>
+      Benim için en güzel şeyler bunlar. <strong>İyi ki varsın, iyi ki hayatımdasın.</strong>
+      Umarım birlikte daha nice güzel anı biriktiririz. Çok seviyorum seni🤍
+    </div>
+  </section>
+
+  <div class="end">
+    <div class="heart">♥</div>
+    <h2>Hep sen, yavrum.</h2>
+    <p>Bu sayfa da, kalbim de sana ait 🤍</p>
+  </div>
+  <footer>Senin için, sevgiyle hazırlanmış küçük bir sayfa.</footer>
+
+  <div class="lightbox" id="lightbox"><span id="close">×</span><img id="large" src="" alt="Fotoğraf"></div>
+  <script>
+    document.querySelectorAll('.gallery img').forEach(img => {
+      img.addEventListener('click', () => {
+        document.getElementById('large').src = img.src;
+        document.getElementById('lightbox').classList.add('show');
+      });
+    });
+    document.getElementById('close').addEventListener('click', () =>
+      document.getElementById('lightbox').classList.remove('show'));
+    document.getElementById('lightbox').addEventListener('click', e => {
+      if (e.target.id === 'lightbox') e.currentTarget.classList.remove('show');
+    });
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'float-heart';
+      h.textContent = Math.random() > .5 ? '♥' : '♡';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (15 + Math.random() * 25) + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 5200);
+    }, 700);
+  </script>
+</body>
+</html>
