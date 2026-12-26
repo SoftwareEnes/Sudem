@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f6">
+  <title>Sudemmm 🤍 | İyi ki hayatımdasın</title>
+  <style>
+    :root{
+      --rose:#e85d91; --rose-dark:#9d315e; --rose-soft:#fff0f6;
+      --ink:#51283b; --muted:#946b7d; --white:#fff;
+      --shadow:0 18px 45px rgba(111,35,70,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;color:var(--ink);
+      font-family:Georgia,"Times New Roman",serif;
+      background:linear-gradient(180deg,#fff0f6 0%,#fff9fb 40%,#fff 100%);
+      overflow-x:hidden;
+    }
+    .hero{
+      min-height:92svh;padding:70px 22px 60px;display:flex;flex-direction:column;
+      align-items:center;justify-content:center;text-align:center;position:relative;
+      overflow:hidden;background:
+        radial-gradient(circle at 15% 20%,#ffd2e4 0,transparent 25%),
+        radial-gradient(circle at 85% 75%,#ffe0ec 0,transparent 30%);
+    }
+    .hero::before,.hero::after{
+      content:"♡";position:absolute;color:#f6a4c4;opacity:.28;font-size:170px;
+      pointer-events:none;transform:rotate(-18deg)
+    }
+    .hero::before{left:-35px;top:8%}.hero::after{right:-35px;bottom:4%;transform:rotate(18deg)}
+    .eyebrow{
+      font:600 11px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;
+      color:var(--rose-dark);max-width:100%;position:relative
+    }
+    h1{
+      margin:18px 0 10px;font-size:clamp(3rem,10vw,6.5rem);line-height:1.02;
+      color:var(--rose-dark);letter-spacing:-2px;text-shadow:0 5px 20px #e85d9120
+    }
+    .hero p{max-width:620px;font-size:clamp(1.08rem,3.2vw,1.5rem);line-height:1.75;margin:12px 0}
+    .heart{font-size:48px;color:var(--rose);margin:14px;animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      margin-top:22px;padding:15px 25px;border-radius:999px;
+      color:#fff;background:linear-gradient(135deg,#c13e73,#96305c);
+      text-decoration:none;font:600 14px Arial,sans-serif;box-shadow:0 10px 25px #a52e6030;
+      transition:transform .2s,box-shadow .2s;position:relative
+    }
+    .btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px #a52e6040}
+    section{max-width:1120px;margin:auto;padding:75px 22px}
+    .section-title{text-align:center;font-size:clamp(2rem,5.5vw,3.4rem);color:var(--rose-dark);margin:0 0 14px}
+    .sub{text-align:center;font:14px/1.8 Arial,sans-serif;color:var(--muted);max-width:650px;margin:0 auto 38px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+    .gallery figure{
+      margin:0;position:relative;isolation:isolate;overflow:hidden;border-radius:24px;
+      background:#f8dce7;box-shadow:var(--shadow);aspect-ratio:4/5;cursor:zoom-in;
+      transform:translateZ(0)
+    }
+    .gallery img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .5s ease}
+    .gallery figure:hover img{transform:scale(1.045)}
+    .gallery figure::after{
+      content:"";position:absolute;inset:35% 0 0;z-index:1;
+      background:linear-gradient(transparent,rgba(38,10,24,.76))
+    }
+    .gallery figcaption{
+      position:absolute;z-index:2;left:0;right:0;bottom:0;padding:25px 18px 22px;
+      color:#fff;text-align:center;font-size:clamp(1rem,2.8vw,1.22rem);
+      line-height:1.45;text-shadow:0 2px 9px #250916
+    }
+    .gallery figcaption small{display:block;font:11px Arial,sans-serif;letter-spacing:1.4px;text-transform:uppercase;opacity:.86;margin-top:9px}
+    .letter{
+      max-width:780px;margin:25px auto 0;padding:clamp(25px,5vw,48px);
+      border:1px solid #f6d6e3;border-radius:28px;background:rgba(255,255,255,.88);
+      box-shadow:var(--shadow);text-align:center;font-size:clamp(1.08rem,3vw,1.32rem);line-height:1.9;
+      position:relative
+    }
+    .letter::before{content:"“";display:block;font-size:64px;line-height:.7;color:#e99aba;margin-bottom:18px}
+    .letter strong{color:var(--rose-dark)}
+    .end{text-align:center;padding:65px 20px 75px;background:linear-gradient(135deg,#ffe4ef,#fff0f6)}
+    .end h2{font-size:clamp(2.2rem,7vw,4rem);color:var(--rose-dark);margin:0 0 14px}
+    .end p{font-size:1.12rem;line-height:1.7;margin:8px}
+    .signature{margin-top:28px!important;font:12px Arial,sans-serif;letter-spacing:1.5px;color:var(--muted)}
+    footer{text-align:center;padding:18px;font:12px Arial,sans-serif;color:var(--muted)}
+    .floating-heart{position:fixed;bottom:-35px;z-index:5;pointer-events:none;animation:floatUp 6s linear forwards;color:#e85d91;opacity:.65}
+    @keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+    .lightbox{
+      display:none;position:fixed;inset:0;z-index:30;background:rgba(24,7,16,.94);
+      align-items:center;justify-content:center;padding:18px
+    }
+    .lightbox.show{display:flex}
+    .lightbox img{max-width:94vw;max-height:86svh;object-fit:contain;border-radius:14px;box-shadow:0 15px 50px #0006}
+    .lightbox .close{
+      position:absolute;top:14px;right:22px;border:0;background:transparent;color:white;
+      font:36px Arial,sans-serif;cursor:pointer;padding:8px
+    }
+    .lightbox .caption{position:absolute;bottom:18px;left:15px;right:15px;color:white;text-align:center;font:14px Arial,sans-serif}
+    @media(max-width:600px){
+      .hero{min-height:85svh;padding:55px 18px}
+      section{padding:58px 16px}
+      .gallery{grid-template-columns:1fr;gap:18px}
+      .gallery figure{aspect-ratio:4/4.8;border-radius:20px}
+      .sub{margin-bottom:28px}
+      .letter{border-radius:22px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
+    }
+
+    /* Romantik müzikli açılış ekranı */
+    #musicIntro{position:fixed;inset:0;z-index:9999;background:#ffdce9;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;transition:opacity .9s ease,visibility .9s ease}
+    #musicIntro.hide{opacity:0;visibility:hidden;pointer-events:none}
+    #musicIntro .intro-heart{font-size:clamp(50px,15vw,90px);color:#e85d91;animation:pulse 1.5s infinite;margin-bottom:18px}
+    #musicIntro h2{font-size:clamp(1.8rem,7vw,3rem);color:#9d315e;margin:0 0 12px}
+    #musicIntro p{font-size:clamp(1rem,3.5vw,1.25rem);color:#946b7d;max-width:440px;line-height:1.7;margin:0 0 26px}
+    #startSong{border:0;border-radius:999px;padding:16px 28px;background:linear-gradient(135deg,#c13e73,#96305c);color:#fff;font:bold 15px Arial,sans-serif;box-shadow:0 12px 30px #a52e6035;cursor:pointer}
+    #startSong:active{transform:scale(.97)}
+    #musicHint{font:12px Arial,sans-serif;color:#a94b70;margin-top:15px}
+  </style>
+</head>
+<body>
+  <div id="musicIntro">
+    <div class="intro-heart">♡</div>
+    <h2>Sana küçük bir sürprizim var, yavrum 🤍</h2>
+    <p>Bu şarkı çalarken aklıma hep sen geliyorsun…<br>Hazırsan bizim güzel dünyamıza geçelim.</p>
+    <button id="startSong">Şarkımızı başlat 🤍</button>
+    <div id="musicHint">Dokun ve sürprizini aç</div>
+  </div>
+  <audio id="ourSong" src="Dilerimkiiiii.mp3" preload="auto" loop></audio>
+  <header class="hero">
+    <div class="eyebrow">Kalbimin en güzel yerine, Sude 🤍</div>
+    <div class="heart" aria-hidden="true">♥</div>
+    <h1>Sudemmm</h1>
+    <p>İyi ki hayatımdasın yavrum.<br>Seninle geçen her an, benim için ayrı güzel.</p>
+    <a class="btn" href="#biz">Bizim güzel anılarımız <span aria-hidden="true">↓</span></a>
+  </header>
+
+  <section id="biz">
+    <h2 class="section-title">Birlikte güzeliz 🤍</h2>
+    <p class="sub">Her fotoğrafın içinde ayrı bir mutluluk, her anının içinde sen varsın.</p>
+    <div class="gallery">
+      <figure><img src="foto1.jpg" alt="Birlikte güzel bir anımız" loading="lazy"><figcaption>Yanımda olunca her şey daha güzel.<small>Bizim anımız · 01</small></figcaption></figure>
+      <figure><img src="foto2.jpg" alt="Sude'nin tatlı bir fotoğrafı" loading="lazy"><figcaption>Şu tatlılığa bak, nasıl sevmeyeyim? 🤍<small>Sen · 02</small></figcaption></figure>
+      <figure><img src="foto3.jpg" alt="Birlikte çekildiğimiz fotoğraf" loading="lazy"><figcaption>En sevdiğim manzara, senin gülüşün.<small>Biz · 03</small></figcaption></figure>
+      <figure><img src="foto4.jpg" alt="Güzel bir günümüzden" loading="lazy"><figcaption>Seninle sıradan günler bile özel.<small>Güzel günümüz · 04</small></figcaption></figure>
+      <figure><img src="foto5.jpg" alt="Birlikte sarıldığımız an" loading="lazy"><figcaption>Keşke her güzel an biraz daha uzun sürse.<small>Birlikte · 05</small></figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Sana küçük bir not…</h2>
+    <div class="letter">
+      Yavrum, bazen sana olan sevgimi anlatmaya kelimeler yetmiyor.
+      Sen benim sadece sevgilim değil, günümün en güzel yanı, içimi huzurla dolduran insan,
+      yüzümdeki gülümsemenin sebebisin. Seninle geçen her anın kıymetini biliyorum.
+      Bazen hiçbir şey yapmadan sadece yanında olmak, gözlerine bakmak, sana sarılıp
+      bütün dünyanın sesini susturmak istiyorum.
+      <br><br>
+      İyi ki hayatıma girmişsin, iyi ki kalbim seni bulmuş.
+      <strong>İyi ki varsın, iyi ki hayatımdasın.</strong>
+      Umarım birlikte daha nice güzel anı biriktiririz. Seni çok seviyorum 🤍
+    </div>
+  </section>
+
+  <div class="end">
+    <div class="heart" aria-hidden="true">♥</div>
+    <h2>Hep sen, yavrum.</h2>
+    <p>Bu sayfa da, kalbim de sana ait 🤍</p>
+    <p class="signature">MODDER · HASAN ENES İRHAN</p>
+  </div>
+  <footer>Senin için, sevgiyle hazırlanmış küçük bir sayfa.</footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Büyütülmüş fotoğraf">
+    <button class="close" id="close" aria-label="Kapat">×</button>
+    <img id="large" src="" alt="Büyütülmüş anı fotoğrafı">
+    <div class="caption" id="caption"></div>
+  </div>
+
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const large = document.getElementById('large');
+    const caption = document.getElementById('caption');
+
+    document.querySelectorAll('.gallery figure').forEach(figure => {
+      figure.addEventListener('click', () => {
+        const img = figure.querySelector('img');
+        large.src = img.src;
+        large.alt = img.alt;
+        caption.textContent = figure.querySelector('figcaption').textContent;
+        lightbox.classList.add('show');
+      });
+    });
+
+    function closeLightbox(){ lightbox.classList.remove('show'); large.src = ''; }
+    document.getElementById('close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', e => { if(e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Escape') closeLightbox(); });
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!reducedMotion){
+      setInterval(() => {
+        const h = document.createElement('div');
+        h.className = 'floating-heart';
+        h.textContent = Math.random() > .5 ? '♥' : '♡';
+        h.style.left = Math.random() * 100 + 'vw';
+        h.style.fontSize = (14 + Math.random() * 22) + 'px';
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 6100);
+      }, 1000);
+    }
+  </script>
+
+    // Açılış butonuna dokununca müzik başlar, giriş ekranı yumuşakça kapanır.
+    document.getElementById('startSong').addEventListener('click', async () => {
+      const song = document.getElementById('ourSong');
+      try { await song.play(); } catch (e) { document.getElementById('musicHint').textContent = 'Müzik başlatılamadı; tekrar dokun 🤍'; return; }
+      document.getElementById('musicIntro').classList.add('hide');
+    });
+
+</body>
+</html>
